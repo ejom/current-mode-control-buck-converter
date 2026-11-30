@@ -38,7 +38,10 @@ def netlist(model="line", D=0.512, fs=2e6, R=R_LOAD, filt=False, tstop=60e-6,
         lines.append(f"Vsw sw 0 PULSE(0 {E} 0 {T_EDGE} {T_EDGE} {ton:.6e} {T:.6e})")
     lines.append(f"Rsw sw a {R_SW}")
     lines.append("Vsense a b 0")
-    if filt:
+    if filt == "L":  # input inductor only, no damping resistor
+        lines += [f"Lin b c {L_IN}"]
+        nin = "c"
+    elif filt:  # True or "LR": L_in || R_p
         lines += [f"Lin b c {L_IN}", f"Rp b c {R_P}"]
         nin = "c"
     else:
